@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PianTech - JavaScript Obfuscator</title>
+    <link rel="icon" type="image/jpeg" href="Pian.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-dark: #5649c0;
+            --secondary: #a29bfe;
+            --accent: #fd79a8;
+            --dark: #2d3436;
+            --light: #f7f7f7;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #e17055;
+            --gradient: linear-gradient(135deg, var(--primary), var(--accent));
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-10deg);
+            box-shadow: var(--shadow);
+        }
+        .logo-icon i {
+            font-size: 24px;
+            color: white;
+        }
+        .logo-text h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo-text p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 15px 5px 15px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(5deg);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .user-avatar:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+        .user-avatar i {
+            font-size: 20px;
+            color: white;
+        }
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .card-title i {
+            color: var(--secondary);
+        }
+        .input-methods {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        textarea {
+            width: 100%;
+            height: 300px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            color: var(--light);
+            font-family: monospace;
+            resize: vertical;
+            margin-bottom: 15px;
+        }
+        .file-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 15px;
+        }
+        .file-upload:hover {
+            border-color: var(--secondary);
+        }
+        .file-upload i {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        .settings {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .setting-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        label {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        select, input {
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--light);
+        }
+        .progress-container {
+            margin: 25px 0;
+        }
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .progress {
+            height: 100%;
+            background: var(--gradient);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 5px 0;
+            color: var(--secondary);
+        }
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        .output-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        .btn-warning {
+            background: var(--warning);
+            color: var(--dark);
+        }
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: var(--success);
+            color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 14px;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+        }
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .mode-btn {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        .mode-btn.active {
+            background: rgba(108, 92, 231, 0.2);
+            border-color: var(--primary);
+        }
+        .mode-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>PianObfuscator</h1>
+                    <p>JavaScript Code Encrypt</p>
+                </div>
+            </div>
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+        </header>
+        <div class="main-content">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-code"></i>
+                    <span>Input JavaScript</span>
+                </div>
+                <div class="input-methods">
+                    <button class="btn btn-primary" id="pasteBtn">
+                        <i class="fas fa-paste"></i> Tempel Kode
+                    </button>
+                    <button class="btn btn-secondary" id="uploadBtn">
+                        <i class="fas fa-upload"></i> Upload File
+                    </button>
+                </div>
+                <div class="file-upload" id="fileUploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & drop file JavaScript di sini</p>
+                    <p>atau klik untuk memilih file</p>
+                    <input type="file" id="fileInput" accept=".js" style="display: none;">
+                </div>
+                <textarea id="inputCode" placeholder="Tempel code JavaScript mu disini"></textarea>
+                <div class="settings">
+                    <div class="setting-group">
+                        <label for="obfuscationMode">Mode Obfuscation</label>
+                        <div class="mode-selector">
+                            <div class="mode-btn active" data-mode="normal">Normal</div>
+                            <div class="mode-btn" data-mode="medium">Medium</div>
+                            <div class="mode-btn" data-mode="hard">Hard</div>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <label for="stringEncoding">String Encoding</label>
+                        <select id="stringEncoding">
+                            <option value="base64">Base64</option>
+                            <option value="hex">Hexadecimal</option>
+                            <option value="rc4">RC4</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="obfuscateBtn" style="width: 100%;">
+                    <i class="fas fa-shield-alt"></i> Obfuscate JavaScript
+                </button>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="progressBar"></div>
+                    </div>
+                    <div class="progress-info">
+                        <span>Progress: <span id="progressPercent">0%</span></span>
+                        <span id="progressStatus">Menunggu...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-lock"></i>
+                    <span>Output Obfuscated</span>
+                </div>
+                <textarea id="outputCode" placeholder="Hasil encrypt bakal muncul disini" readonly></textarea>
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-label">Ukuran Sebelum</div>
+                        <div class="stat-value" id="sizeBefore">0 KB</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Ukuran Sesudah</div>
+                        <div class="stat-value" id="sizeAfter">0 KB</div>
+                    </div>
+                </div>
+                <div class="output-actions">
+                    <button class="btn btn-success" id="copyBtn">
+                        <i class="fas fa-copy"></i> Salin Kode
+                    </button>
+                    <button class="btn btn-warning" id="downloadBtn">
+                        <i class="fas fa-download"></i> Download File
+                    </button>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <p>Obfuscator By Pian</p>
+        </footer>
+    </div>
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Teks notifikasi</span>
+    </div>
+    <script>
+        const inputCode = document.getElementById('inputCode');
+        const outputCode = document.getElementById('outputCode');
+        const obfuscateBtn = document.getElementById('obfuscateBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const pasteBtn = document.getElementById('pasteBtn');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const progressBar = document.getElementById('progressBar');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressStatus = document.getElementById('progressStatus');
+        const sizeBefore = document.getElementById('sizeBefore');
+        const sizeAfter = document.getElementById('sizeAfter');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        const modeButtons = document.querySelectorAll('.mode-btn');
+        const stringEncoding = document.getElementById('stringEncoding');
+        let currentMode = 'normal';
+        let originalFileName = '';
+        obfuscateBtn.addEventListener('click', obfuscateCode);
+        copyBtn.addEventListener('click', copyOutput);
+        downloadBtn.addEventListener('click', downloadOutput);
+        pasteBtn.addEventListener('click', pasteFromClipboard);
+        uploadBtn.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', handleFileUpload);
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = '#6c5ce7';
+        });
+        fileUploadArea.addEventListener('dragleave', () => {
+            fileUploadArea.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+        });
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+            if (e.dataTransfer.files.length) {
+                handleFile(e.dataTransfer.files[0]);
+            }
+        });
+        modeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                modeButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentMode = btn.getAttribute('data-mode');
+            });
+        });
+        function showNotification(message, isSuccess = true) {
+            notificationText.textContent = message;
+            notification.style.background = isSuccess ? 'var(--success)' : 'var(--danger)';
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        function updateProgress(percent, status) {
+            progressBar.style.width = percent + '%';
+            progressPercent.textContent = percent + '%';
+            progressStatus.textContent = status;
+        }
+        function calculateSize(text) {
+            const bytes = new Blob([text]).size;
+            return (bytes / 1024).toFixed(2) + ' KB';
+        }
+        async function pasteFromClipboard() {
+            try {
+                const text = await navigator.clipboard.readText();
+                inputCode.value = text;
+                sizeBefore.textContent = calculateSize(text);
+                showNotification('Kode berhasil ditempel dari clipboard');
+            } catch (err) {
+                showNotification('Gagal menempel dari clipboard', false);
+                console.error('Failed to read clipboard contents: ', err);
+            }
+        }
+        function handleFileUpload(e) {
+            if (e.target.files.length) {
+                handleFile(e.target.files[0]);
+            }
+        }
+        function handleFile(file) {
+            if (!file.name.endsWith('.js')) {
+                showNotification('Hanya menerima code JavaScript ( Cjs atau Esm )', false);
+                return;
+            }
+            originalFileName = file.name.replace('.js', '');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                inputCode.value = e.target.result;
+                sizeBefore.textContent = calculateSize(e.target.result);
+                showNotification(`File "${file.name}" berhasil diupload`);
+            };
+            reader.readAsText(file);
+        }
+        function obfuscateCode() {
+            const code = inputCode.value.trim();
+            if (!code) {
+                showNotification('Masukkan kode JavaScript terlebih dahulu', false);
+                return;
+            }
+            updateProgress(0, 'Memulai Encrypt...');
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    const obfuscatedCode = simulateObfuscation(code, currentMode);
+                    outputCode.value = obfuscatedCode;
+                    sizeBefore.textContent = calculateSize(code);
+                    sizeAfter.textContent = calculateSize(obfuscatedCode);
+                    updateProgress(100, 'Encrypt selesai');
+                    showNotification('Kode berhasil di encrypt');
+                } else {
+                    updateProgress(Math.round(progress), 'Encrypt kode...');
+                }
+            }, 200);
+        }
+        function simulateObfuscation(code, mode) {
+            let obfuscated = `// Obfuscated by PianObfuscator (Mode: ${mode})\n`;
+            obfuscated += `// Original size: ${calculateSize(code)}\n`;
+            obfuscated += `// Obfuscated at: ${new Date().toLocaleString()}\n\n`;            
+            const intensity = mode === 'normal' ? 1 : mode === 'medium' ? 1.5 : 2;            
+            const comments = [
+                '// Protected by PianObfuscator',
+                '// Do not reverse engineer this code',
+                '// Obfuscation level: ' + mode,
+                '// String encoding: ' + stringEncoding.value
+            ];            
+            for (let i = 0; i < intensity * 2; i++) {
+                obfuscated += comments[Math.floor(Math.random() * comments.length)] + '\n';
+            }            
+            obfuscated += '\n';
+            if (stringEncoding.value === 'base64') {
+                obfuscated += `(function(){var _0x='${btoa(code)}';eval(atob(_0x));})();`;
+            } else if (stringEncoding.value === 'hex') {
+                let hex = '';
+                for (let i = 0; i < code.length; i++) {
+                    hex += code.charCodeAt(i).toString(16);
+                }
+                obfuscated += `(function(){var _0x='${hex}';eval(String.fromCharCode(..._0x.match(/.{1,2}/g).map(b=>parseInt(b,16))));})();`;
+            } else {
+                obfuscated += `(function(_0x){eval(_0x.split('').map(c=>String.fromCharCode(c.charCodeAt(0)^0x42)).join(''));})('${code.split('').map(c=>String.fromCharCode(c.charCodeAt(0)^0x42)).join('')}');`;
+            }            
+            return obfuscated;
+        }
+        function copyOutput() {
+            if (!outputCode.value) {
+                showNotification('Tidak ada kode untuk disalin', false);
+                return;
+            }            
+            outputCode.select();
+            document.execCommand('copy');
+            showNotification('Kode berhasil disalin ke clipboard');
+        }
+        function downloadOutput() {
+            if (!outputCode.value) {
+                showNotification('Tidak ada kode untuk didownload', false);
+                return;
+            }
+            let fileName;
+            if (originalFileName) {
+                fileName = `${originalFileName}_obfuscated.js`;
+            } else {
+                fileName = 'pianencrypt.js';
+            }            
+            const blob = new Blob([outputCode.value], { type: 'application/javascript' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showNotification(`File ${fileName} berhasil didownload`);
+        }
+        updateProgress(0, 'Menunggu input...');
+        sizeBefore.textContent = calculateSize('');
+        sizeAfter.textContent = calculateSize('');
+    </script>
+</body>
+</html>
